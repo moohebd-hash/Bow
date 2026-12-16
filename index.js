@@ -1,5 +1,6 @@
 const { makeWASocket, useMultiFileAuthState } = require('@whiskeysockets/baileys');
 const express = require('express');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 80;
@@ -37,4 +38,3 @@ async function connectToWhatsApp() {
 }
 
 connectToWhatsApp();
-           
