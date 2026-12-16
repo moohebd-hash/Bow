@@ -1,6 +1,7 @@
 const { makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
 const fs = require('fs');
 const farmData = require('./farmData');
+const handleCommands = require('./commands');
 
 const ownerJid = '201144104403@s.whatsapp.net';
 
@@ -23,7 +24,7 @@ async function startBot() {
     const isOwner = sender === ownerJid;
     const isGroup = sender.endsWith('@g.us');
 
-    // هنا بيتم وضع منطق استقبال الأوامر وفصل الصلاحيات بين الأدمن والنخبة
+    await handleCommands(m, sock, isOwner, isGroup, farmData);
   });
 }
 
